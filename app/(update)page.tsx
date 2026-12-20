@@ -32,12 +32,12 @@ const router = express.Router();
              RETURNING id, name, email`,
             [name || null, email.trim().toLowerCase(), passwordHash]
         );
-const result = await pool.query(
-            `INSERT INTO users (name, email, password_hash)
-             VALUES ($1, $2, $3)
-             RETURNING id, name, email`,
-            [name || null, email.trim().toLowerCase(), passwordHash]
-        );
+// const result = await pool.query(
+//             `INSERT INTO users (name, email, password_hash)
+//              VALUES ($1, $2, $3)
+//              RETURNING id, name, email`,
+//             [name || null, email.trim().toLowerCase(), passwordHash]
+//         );
         return res.status(201).json({
             message: 'Registration successful',
             user: result.rows[0]
@@ -49,7 +49,12 @@ const result = await pool.query(
                 message: 'Email is already registered'
             });
         }
-
+catch (error) {
+        if (error.code === '23505') {
+            return res.status(409).json({
+                message: 'Email is already registered'
+            });
+        }
         console.error('Registration error:', error.message);
         return res.status(500).json({
             message: 'Server error'
