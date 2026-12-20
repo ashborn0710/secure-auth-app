@@ -5,15 +5,16 @@ const pool = require('../config/db');
 const router = express.Router();
 
 // REGISTER: save a new user
-router.post('/register', async (req, res) => {
+.post('/register', async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({
                 message: 'Email and password are required'
-            });
+            });router
         }
+        
 
         const passwordHash = await bcrypt.hash(password, 12);
 
