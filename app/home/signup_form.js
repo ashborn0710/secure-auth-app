@@ -21,3 +21,7 @@ const form = document.getElementById('signup');
 form.action; // returns the action attribute
 form.method; // returns the method attribute
 form.submit(); // submits the form
+
+<input type="submit" value="Sign Up">
+// or
+<button type="submit">Sign Up</button>
