@@ -16,3 +16,8 @@ const formById = document.forms['formId']; // accessing form by id
 <form action="/submit-form" method="POST" name="myForm" target="_blank">
   <!-- Form elements go here -->
 </form>
+
+const form = document.getElementById('signup');
+form.action; // returns the action attribute
+form.method; // returns the method attribute
+form.submit(); // submits the form
