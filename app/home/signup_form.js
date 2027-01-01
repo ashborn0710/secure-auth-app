@@ -25,3 +25,8 @@ form.submit(); // submits the form
 <input type="submit" value="Sign Up">
 // or
 <button type="submit">Sign Up</button>
+const form = document.getElementById('signup');
+form.addEventListener('submit', (event) => {
+    event.preventDefault(); // Prevents the default form submission
+    // Custom validation and submission logic here
+});
